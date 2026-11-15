@@ -2,110 +2,269 @@
 <html lang="ru">
 
 <head>
-  <meta charset="utf-8">
-  <title>ODO24 Сервисная книжка автомобиля Online</title>
-  <base href="/">
-  <meta name="description"
-    content="Электронная сервисная книжка вашего автомобиля для ведения истории обслуживания авто.">
-  <link rel="stylesheet" href="/css/main.css" />
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width,maximum-scale=1,initial-scale=1,user-scalable=no">
-  <meta name="description" content="{{.description}}" />
-  <meta name="theme-color" content="#db805c" />
-  <link rel="shortcut icon" href="/favicon.png">
-  <link href="https://fonts.googleapis.com/css?family=Istok+Web" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ODO24 — электронная сервисная книжка автомобиля</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
 </head>
 
-<body>
-  <header>
-    <div>
-      <div id="logo"><span>ODO24</span><span class="orange">.ru</span></div>
-      <article id="title">
-        <div class="data">
-          <h1>
-            <span>Электронная</span>
-            <span>сервисная</span>
-            <span>книжка</span>
-          </h1>
-          <div>
-            <p>
-              Ведение учёта сервисного обслуживания вашего автомобиля в электронном виде.
-            </p>
+<body class="home">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="topbar">
+        <a class="logo logo--light" href="/">ODO<span class="orange">24</span>.ru</a>
+        <nav class="topbar__nav" aria-label="Основная навигация">
+          <a class="topbar__link" href="#features">Возможности</a>
+          <a class="topbar__link" href="#about">О проекте</a>
+          <a class="topbar__link topbar__link--github" href="https://github.com/mil-ast/odo24_mobile" target="_blank"
+            rel="noopener">GitHub</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Бесплатно · без рекламы · открытый код
+          </p>
+          <h1>Электронная <span class="accent">сервисная книжка</span> автомобиля</h1>
+          <p class="lead">
+            Ведите историю обслуживания авто в одном месте: масла, фильтры, жидкости и другие расходники. Вся история
+            сохранится и не потеряется.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn--android" href="/apk/app-universal-release.apk" download data-apk-link>
+              <span class="btn__text">
+                <small>Скачать</small>
+                <span>Android APK</span>
+              </span>
+              <span class="btn__version" data-apk-version hidden></span>
+            </a>
+            <a class="btn btn--store" href="#rustore" aria-label="Доступно в RuStore">
+              <img src="/icons/rustore.svg" alt="Доступно в RuStore">
+            </a>
           </div>
-        </div>
-        <div id="img_header"></div>
-      </article>
-      <article class="gray" id="services">
-        <div id="img_about"></div>
-        <div class="data">
-          <div>
-            <h3>
-              Пользуясь электронной книжкой вы сможете вести учёт ремонта и замены:
-            </h3>
-          </div>
-          <ul>
-            <li>Моторного масло</li>
-            <li>Трансмиссионного масло</li>
-            <li>Фильтров и других расходников</li>
-            <li>Охлаждающей, тормозной и прочих жидкостей</li>
-            <li>Свечей и многого другого</li>
-          </ul>
-          <p>
-            Вся история обслуживания Вашего авто находится в электронном виде и не стоит опасаться, что она потеряется
-            или закончится.
+
+          <p class="hero__hint">
+            Приложение некоммерческое: платных функций, подписок и рекламы нет.
           </p>
         </div>
-      </article>
-      <!-- <div class="actions">
-        <a class="button" id="apk" href="/apk/app-universal-release.apk">Скачать приложение</a>
-      </div> -->
-      <div class="actions" id="markets">
-        <a id="apk" href="/apk/app-universal-release.apk"><span>Скачать</span></a>
-        <a id="rustore" href="https://www.rustore.ru/catalog/app/ru.odo24.mobile"></a>
-        <a id="rumarket" href="https://ruplay.market/apps/ru.odo24.mobile"></a>
-        <a id="nashstor" href="https://nashstore.ru"></a>
+
+        <div class="hero__visual">
+          <div class="hero__visual-inner">
+            <picture>
+              <img class="hero__phone" src="/images/screens/screen-cutout.webp" alt="Экран приложения ODO24">
+            </picture>
+          </div>
+        </div>
       </div>
     </div>
-    <div id="screen">
-      <img src="/images/screens/screen.jpg" />
-    </div>
-
-    <article>
-      <p>Приложение не является коммерческим, в нём нет платных функций, подписок и рекламы.</p>
-      <p>Поддержка и развитие приложения осуществляется своими силами.<br>Мы сами оплачиваем аренду серверов и поддержку
-        инфраструктуры, чтобы сервис оставался доступным для всех.</p>
-      <p>Вы можете помочь нам стать лучше и сообщить об ошибках или предложить новые идеи.</p>
-      <p>Весь исходный код открыт и любой желающий может внести свой вклад в развитие.</p>
-    </article>
   </header>
 
+  <main id="main">
+    <section id="features" class="section section--features">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">Всё под контролем</p>
+          <h2>Что можно вести в книжке</h2>
+          <p class="section__lead">
+            Записывайте замены и ремонт — приложение подскажет, когда подойдёт срок следующего обслуживания.
+          </p>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="feature">
+            <div class="feature__head">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2.8 6.7 9.6a7 7 0 1 0 10.6 0L12 2.8Z" />
+                </svg>
+              </div>
+              <span class="feature__tag">каждые 7–10 тыс. км</span>
+            </div>
+            <h3>Моторное масло</h3>
+            <p>Интервалы замены, пробег и марка масла для каждой записи.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__head">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z" />
+                </svg>
+              </div>
+              <span class="feature__tag">АКПП / МКПП</span>
+            </div>
+            <h3>Трансмиссионное масло</h3>
+            <p>История замены и напоминание о следующей.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__head">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" />
+                  <rect x="9" y="2.5" width="6" height="4" rx="1.5" />
+                  <path d="m8.5 13.2 2.2 2.2 4.8-5" />
+                </svg>
+              </div>
+              <span class="feature__tag">ТО и расходники</span>
+            </div>
+            <h3>Фильтры и расходники</h3>
+            <p>Воздушные, салонные, масляные — всё в одном списке.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__head">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3" />
+                  <path d="M7.2 15h9.6" />
+                </svg>
+              </div>
+              <span class="feature__tag">Контроль по сроку и пробегу</span>
+            </div>
+            <h3>Технические жидкости</h3>
+            <p>Охлаждающая, тормозная и прочие жидкости.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__head">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9.5 2h5v4h-5z" />
+                  <path d="M8.5 6h7l.5 2v3h-8V8l.5-2Z" />
+                  <path d="M10 11v6h4v-6" />
+                  <path d="M12 17v4h2" />
+                </svg>
+              </div>
+              <span class="feature__tag">Свободные записи</span>
+            </div>
+            <h3>Свечи и другое</h3>
+            <p>Любые работы и запчасти, которые важно отслеживать.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="section section--about">
+      <div class="container">
+        <div class="about">
+          <figure class="about__media">
+            <picture>
+              <source media="(max-width: 600px)" srcset="/images/engine_300.jpg 1x, /images/engine_500.jpg 2x">
+              <source media="(max-width: 1000px)" srcset="/images/engine_500.jpg 1x, /images/engine_800.jpg 2x">
+              <img src="/images/engine_500.jpg" srcset="/images/engine_500.jpg 1x, /images/engine_800.jpg 2x"
+                width="800" height="533" loading="lazy" decoding="async" alt="Двигатель автомобиля крупным планом">
+            </picture>
+            <figcaption class="about__badge">
+              <strong>0 ₽</strong>
+              <span>без рекламы и подписок</span>
+            </figcaption>
+          </figure>
+
+          <div class="about__content">
+            <p class="section__eyebrow">О проекте</p>
+            <h2>Приложение, которое делают автолюбители</h2>
+            <p>
+              ODO24 — некоммерческий проект. Мы сами оплачиваем аренду серверов и поддержку инфраструктуры, чтобы сервис
+              оставался доступным для всех.
+            </p>
+            <ul class="checklist">
+              <li>Никаких платных функций, подписок и рекламы</li>
+              <li>Поддержка и развитие — своими силами</li>
+              <li>Открытый исходный код: можно предложить идею или исправить ошибку</li>
+            </ul>
+            <div class="about__actions">
+              <a class="btn btn--dark" href="https://github.com/mil-ast/odo24_mobile" target="_blank"
+                rel="noopener">Исходный код</a>
+              <a class="link-arrow" target="_blank" href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/">Сообщить
+                об ошибке →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <div>
-      <div class="column">
-        <p>
-          <a id="feedback" href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/" target="_blank">Форма обратной
-            связи</a>
-        </p>
-        <p>
-          <a href="/confidential.html" target="_blank">Политика конфиденциальности</a>
-        </p>
-      </div>
-    </div>
-    <div id="icons">
-      <div>
-        <div class="icon">
-          <i id="github"></i>
-          <a href="https://github.com/mil-ast/odo24_mobile" target="_blank">Github</a>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--light" href="/">ODO<span class="orange">24</span>.ru</a>
+          <p>Электронная сервисная книжка автомобиля. Бесплатно, без рекламы и подписок.</p>
         </div>
-      </div>
-      <div>
-        <div class="icon">
-          <i id="flutter"></i>
-          <a href="https://flutter.dev/" target="_blank">Flutter</a>
+        <nav class="footer__nav">
+          <a target="_blank" href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/">Форма обратной связи</a>
+          <a href="/privacy.html">Политика конфиденциальности</a>
+        </nav>
+        <div class="footer__social">
+          <div class="icon"><i id="github"></i><a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="icon"><i id="flutter"></i><a href="https://flutter.dev" target="_blank" rel="noopener">Flutter</a>
+          </div>
         </div>
+        <p class="footer__copy">© 2019–2026 ODO24.ru</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const link = document.querySelector('[data-apk-link]');
+      const version = document.querySelector('[data-apk-version]');
+      if (!link || !version) return;
+
+      fetch('/apk/output-metadata.json', { cache: 'no-store' })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((metadata) => {
+          const elements = Array.isArray(metadata.elements) ? metadata.elements : [];
+          const apk = elements.find((item) => item.type === 'UNIVERSAL') || elements[0];
+          if (!apk || !apk.versionName) return;
+
+          version.textContent = `v${apk.versionName}`;
+          version.title = apk.versionCode
+            ? `Последняя версия: ${apk.versionName}, сборка ${apk.versionCode}`
+            : `Последняя версия: ${apk.versionName}`;
+          version.hidden = false;
+
+          if (apk.outputFile) {
+            link.href = `/apk/${apk.outputFile}`;
+          }
+        })
+        .catch(() => {
+          // Если метаданные недоступны, кнопка продолжает вести на universal APK.
+        });
+    })();
+  </script>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=52441027', 'ym');
+
+    ym(52441027, 'init', { ssr: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/52441027" style="position:absolute; left:-9999px;" alt="" /></div>
+  </noscript>
+  <!-- /Yandex.Metrika counter -->
+
 </body>
 
 </html>
