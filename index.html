@@ -4,11 +4,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ODO24 — электронная сервисная книжка автомобиля</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+  <title>Сервисная книжка автомобиля — ODO24</title>
+  <meta name="description"
+    content="Бесплатная электронная сервисная книжка автомобиля: масло, фильтры, жидкости и ремонт. История ТО и напоминание по пробегу. Без рекламы и подписок.">
+  <link rel="canonical" href="https://odo24.ru/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1f2229">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ODO24">
+  <meta property="og:title" content="Сервисная книжка автомобиля — ODO24">
+  <meta property="og:description"
+    content="Бесплатная электронная сервисная книжка: масло, фильтры, жидкости и ремонт. История ТО и напоминание по пробегу.">
+  <meta property="og:url" content="https://odo24.ru/">
+  <meta property="og:image" content="https://odo24.ru/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ODO24 — сервисная книжка автомобиля">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Сервисная книжка автомобиля — ODO24">
+  <meta name="twitter:description"
+    content="Бесплатная электронная сервисная книжка: масло, фильтры, жидкости и ремонт. История ТО и напоминание по пробегу.">
+  <meta name="twitter:image" content="https://odo24.ru/images/og.jpg">
+
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <link rel="preload" href="/fonts/istok-web-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/istok-web-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/main.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://odo24.ru/#website",
+          "url": "https://odo24.ru/",
+          "name": "ODO24",
+          "description": "Электронная сервисная книжка автомобиля: учёт ТО, замен и пробега.",
+          "inLanguage": "ru"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "ODO24",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Android 7+",
+          "url": "https://odo24.ru/",
+          "image": "https://odo24.ru/images/og.jpg",
+          "screenshot": "https://odo24.ru/images/screens/screen.webp",
+          "downloadUrl": "https://www.rustore.ru/catalog/app/ru.odo24.mobile",
+          "installUrl": "https://odo24.ru/apk/app-universal-release.apk",
+          "isAccessibleForFree": true,
+          "inLanguage": "ru",
+          "description": "Электронная сервисная книжка автомобиля. История обслуживания по видам работ и напоминание о следующем ТО по пробегу.",
+          "featureList": [
+            "Учёт замены моторного масла",
+            "Учёт трансмиссионного масла",
+            "Фильтры и расходники",
+            "Технические жидкости",
+            "Свои записи о ремонте",
+            "Напоминание о ближайшем обслуживании по пробегу"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "ODO24",
+            "url": "https://odo24.ru/",
+            "email": "info@odo24.ru"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Что такое ODO24?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Это электронная сервисная книжка автомобиля. В ней ведут историю технического обслуживания: замены, ремонт и пробег."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Приложение правда бесплатное?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да. В ODO24 нет рекламы, подписок и платных функций. Проект некоммерческий."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Какие работы можно учитывать?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Моторное и трансмиссионное масло, фильтры, технические жидкости, свечи и любые другие работы, которые хотите сохранить в истории автомобиля."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как понять, что пора на обслуживание?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "При записи указывается пробег. На карточке автомобиля видно, через сколько километров подойдёт следующее ТО."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Где скачать ODO24?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Приложение для Android публикуется в RuStore. APK можно скачать на сайте odo24.ru, исходный код — на GitHub."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body class="home">
@@ -21,8 +141,9 @@
         <nav class="topbar__nav" aria-label="Основная навигация">
           <a class="topbar__link" href="#features">Возможности</a>
           <a class="topbar__link" href="#about">О проекте</a>
+          <a class="topbar__link" href="#faq">Вопросы</a>
           <a class="topbar__link topbar__link--github" href="https://github.com/mil-ast/odo24_mobile" target="_blank"
-            rel="noopener">GitHub</a>
+            rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
 
@@ -34,8 +155,8 @@
           </p>
           <h1>Электронная <span class="accent">сервисная книжка</span> автомобиля</h1>
           <p class="lead">
-            Ведите историю обслуживания авто в одном месте: масла, фильтры, жидкости и другие расходники. Вся история
-            сохранится и не потеряется.
+            Записывайте замены и ремонт в телефоне: масло, фильтры, жидкости и другие работы. История хранится по видам
+            обслуживания, а по пробегу видно, когда подойдёт следующее ТО.
           </p>
 
           <div class="actions">
@@ -46,22 +167,24 @@
               </span>
               <span class="btn__version" data-apk-version hidden></span>
             </a>
-            <a class="btn btn--store" href="#rustore" aria-label="Доступно в RuStore">
-              <img src="/icons/rustore.svg" alt="Доступно в RuStore">
+            <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/ru.odo24.mobile" target="_blank"
+              rel="noopener noreferrer">
+              <img src="/icons/rustore.svg" width="144" height="36" alt="Доступно в RuStore">
             </a>
           </div>
 
           <p class="hero__hint">
-            Приложение некоммерческое: платных функций, подписок и рекламы нет.
+            Для Android 7 и новее. Платных функций нет.
           </p>
         </div>
 
         <div class="hero__visual">
-          <div class="hero__visual-inner">
-            <picture>
-              <img class="hero__phone" src="/images/screens/screen-cutout.webp" alt="Экран приложения ODO24">
-            </picture>
-          </div>
+          <picture>
+            <source srcset="/images/screens/screen.webp" type="image/webp">
+            <img class="hero__phone" src="/images/screens/screen.png" width="887" height="1884"
+              alt="Экран ODO24: карточка автомобиля с пробегом и ближайшим обслуживанием" fetchpriority="high"
+              decoding="async">
+          </picture>
         </div>
       </div>
     </div>
@@ -71,10 +194,10 @@
     <section id="features" class="section section--features">
       <div class="container">
         <div class="section__head">
-          <p class="section__eyebrow">Всё под контролем</p>
-          <h2>Что можно вести в книжке</h2>
+          <p class="section__eyebrow">Учёт технического обслуживания</p>
+          <h2>Что хранит сервисная книжка</h2>
           <p class="section__lead">
-            Записывайте замены и ремонт — приложение подскажет, когда подойдёт срок следующего обслуживания.
+            Каждая запись — дата, пробег и что именно меняли. Так не придётся вспоминать марку масла и срок фильтра.
           </p>
         </div>
 
@@ -86,10 +209,10 @@
                   <path d="M12 2.8 6.7 9.6a7 7 0 1 0 10.6 0L12 2.8Z" />
                 </svg>
               </div>
-              <span class="feature__tag">каждые 7–10 тыс. км</span>
+              <span class="feature__tag">Двигатель</span>
             </div>
             <h3>Моторное масло</h3>
-            <p>Интервалы замены, пробег и марка масла для каждой записи.</p>
+            <p>Марка, интервал и пробег в каждой записи — удобно сверить, что заливали в прошлый раз.</p>
           </li>
 
           <li class="feature">
@@ -101,10 +224,10 @@
                     d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z" />
                 </svg>
               </div>
-              <span class="feature__tag">АКПП / МКПП</span>
+              <span class="feature__tag">АКПП и МКПП</span>
             </div>
             <h3>Трансмиссионное масло</h3>
-            <p>История замены и напоминание о следующей.</p>
+            <p>Отдельная история замены и подсказка, сколько осталось до следующей.</p>
           </li>
 
           <li class="feature">
@@ -116,10 +239,10 @@
                   <path d="m8.5 13.2 2.2 2.2 4.8-5" />
                 </svg>
               </div>
-              <span class="feature__tag">ТО и расходники</span>
+              <span class="feature__tag">Расходники</span>
             </div>
-            <h3>Фильтры и расходники</h3>
-            <p>Воздушные, салонные, масляные — всё в одном списке.</p>
+            <h3>Фильтры</h3>
+            <p>Масляный, воздушный и салонный — в одном списке, с датой и пробегом.</p>
           </li>
 
           <li class="feature">
@@ -130,10 +253,10 @@
                   <path d="M7.2 15h9.6" />
                 </svg>
               </div>
-              <span class="feature__tag">Контроль по сроку и пробегу</span>
+              <span class="feature__tag">Прочие жидкости</span>
             </div>
             <h3>Технические жидкости</h3>
-            <p>Охлаждающая, тормозная и прочие жидкости.</p>
+            <p>Охлаждающая, тормозная и другие — чтобы не пропустить замену.</p>
           </li>
 
           <li class="feature">
@@ -146,10 +269,10 @@
                   <path d="M12 17v4h2" />
                 </svg>
               </div>
-              <span class="feature__tag">Свободные записи</span>
+              <span class="feature__tag">Свои записи</span>
             </div>
-            <h3>Свечи и другое</h3>
-            <p>Любые работы и запчасти, которые важно отслеживать.</p>
+            <h3>Свечи и другие работы</h3>
+            <p>Любой ремонт и запчасти, которые важно сохранить в истории автомобиля.</p>
           </li>
         </ul>
       </div>
@@ -158,38 +281,107 @@
     <section id="about" class="section section--about">
       <div class="container">
         <div class="about">
-          <figure class="about__media">
-            <picture>
-              <source media="(max-width: 600px)" srcset="/images/engine_300.jpg 1x, /images/engine_500.jpg 2x">
-              <source media="(max-width: 1000px)" srcset="/images/engine_500.jpg 1x, /images/engine_800.jpg 2x">
-              <img src="/images/engine_500.jpg" srcset="/images/engine_500.jpg 1x, /images/engine_800.jpg 2x"
-                width="800" height="533" loading="lazy" decoding="async" alt="Двигатель автомобиля крупным планом">
-            </picture>
-            <figcaption class="about__badge">
-              <strong>0 ₽</strong>
-              <span>без рекламы и подписок</span>
-            </figcaption>
-          </figure>
+          <div class="about__aside">
+            <ul class="facts">
+              <li>
+                <strong>0 ₽</strong>
+                <span>Без рекламы, подписок и платных функций</span>
+              </li>
+              <li>
+                <strong>По пробегу</strong>
+                <span>Ближайшее обслуживание видно на карточке автомобиля</span>
+              </li>
+              <li>
+                <strong>Открытый код</strong>
+                <span>Репозиторий на GitHub: можно предложить правку</span>
+              </li>
+            </ul>
+          </div>
 
           <div class="about__content">
             <p class="section__eyebrow">О проекте</p>
-            <h2>Приложение, которое делают автолюбители</h2>
+            <h2>Книжка, которую делают автолюбители</h2>
             <p>
-              ODO24 — некоммерческий проект. Мы сами оплачиваем аренду серверов и поддержку инфраструктуры, чтобы сервис
-              оставался доступным для всех.
+              ODO24 — некоммерческий проект с открытым кодом. Аренду серверов и поддержку мы оплачиваем сами, поэтому в
+              приложении нет рекламы, подписок и скрытых платежей.
             </p>
             <ul class="checklist">
-              <li>Никаких платных функций, подписок и рекламы</li>
-              <li>Поддержка и развитие — своими силами</li>
-              <li>Открытый исходный код: можно предложить идею или исправить ошибку</li>
+              <li>Бесплатно для всех, без платных функций</li>
+              <li>Записи сгруппированы по видам работ</li>
+              <li>Код открыт: можно предложить правку или сообщить об ошибке</li>
             </ul>
             <div class="about__actions">
               <a class="btn btn--dark" href="https://github.com/mil-ast/odo24_mobile" target="_blank"
-                rel="noopener">Исходный код</a>
-              <a class="link-arrow" target="_blank" href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/">Сообщить
-                об ошибке →</a>
+                rel="noopener noreferrer">Исходный код</a>
+              <a class="link-arrow" target="_blank" rel="noopener noreferrer"
+                href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/">Сообщить об ошибке →</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">Вопросы</p>
+          <h2>Коротко о сервисной книжке</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Что такое ODO24?</summary>
+            <p>Электронная сервисная книжка автомобиля. В ней ведут историю технического обслуживания: замены, ремонт и
+              пробег.</p>
+          </details>
+          <details>
+            <summary>Приложение правда бесплатное?</summary>
+            <p>Да. В ODO24 нет рекламы, подписок и платных функций. Проект некоммерческий.</p>
+          </details>
+          <details>
+            <summary>Какие работы можно учитывать?</summary>
+            <p>Моторное и трансмиссионное масло, фильтры, технические жидкости, свечи и любые другие работы, которые
+              хотите сохранить в истории автомобиля.</p>
+          </details>
+          <details>
+            <summary>Как понять, что пора на обслуживание?</summary>
+            <p>При записи указывается пробег. На карточке автомобиля видно, через сколько километров подойдёт следующее
+              ТО.</p>
+          </details>
+          <details>
+            <summary>Где скачать ODO24?</summary>
+            <p>Приложение для Android есть <a href="https://www.rustore.ru/catalog/app/ru.odo24.mobile" target="_blank"
+                rel="noopener noreferrer">в RuStore</a>. APK можно скачать на этой странице, исходный код — <a
+                href="https://github.com/mil-ast/odo24_mobile" target="_blank" rel="noopener noreferrer">на
+                GitHub</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section section--support">
+      <div class="container">
+        <div class="support">
+          <div class="support__content">
+            <p class="section__eyebrow">Поддержка проекта</p>
+            <h2>Можно поддержать ODO24</h2>
+            <p>
+              Приложение остаётся бесплатным: без рекламы, подписок и платных функций. Если хотите помочь проекту,
+              переведите любую сумму — это добровольное пожертвование на развитие сервисной книжки.
+            </p>
+            <p class="support__hint">
+              Отсканируйте QR-код камерой телефона или откройте страницу перевода. Сумму выбираете сами.
+            </p>
+            <div class="support__actions">
+              <a class="btn btn--android" href="https://pay.cloudtips.ru/p/b3b8a6c6" target="_blank"
+                rel="noopener noreferrer">Перевести любую сумму</a>
+            </div>
+          </div>
+
+          <a class="support__qr" href="https://pay.cloudtips.ru/p/b3b8a6c6" target="_blank" rel="noopener noreferrer">
+            <img src="/images/donate-qr.svg" width="220" height="220"
+              alt="QR-код страницы добровольного пожертвования ODO24">
+            <span>Наведите камеру телефона</span>
+          </a>
         </div>
       </div>
     </section>
@@ -200,16 +392,19 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="logo logo--light" href="/">ODO<span class="orange">24</span>.ru</a>
-          <p>Электронная сервисная книжка автомобиля. Бесплатно, без рекламы и подписок.</p>
+          <p>Электронная сервисная книжка автомобиля: учёт ТО и замен. Бесплатно, без рекламы и подписок.</p>
         </div>
-        <nav class="footer__nav">
-          <a target="_blank" href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/">Форма обратной связи</a>
-          <a href="/privacy.html">Политика конфиденциальности</a>
+        <nav class="footer__nav" aria-label="Дополнительная навигация">
+          <a target="_blank" rel="noopener noreferrer" href="https://forms.yandex.ru/u/663fb9c8d046885f743b3ad2/">Форма
+            обратной связи</a>
+          <a href="/confidential.html">Политика конфиденциальности</a>
         </nav>
         <div class="footer__social">
-          <div class="icon"><i id="github"></i><a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <div class="icon"><i id="github"></i><a href="https://github.com/mil-ast/odo24_mobile" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
           </div>
-          <div class="icon"><i id="flutter"></i><a href="https://flutter.dev" target="_blank" rel="noopener">Flutter</a>
+          <div class="icon"><i id="flutter"></i><a href="https://flutter.dev" target="_blank"
+              rel="noopener noreferrer">Flutter</a>
           </div>
         </div>
         <p class="footer__copy">© 2019–2026 ODO24.ru</p>
@@ -250,7 +445,7 @@
   </script>
 
   <!-- Yandex.Metrika counter -->
-  <script type="text/javascript">
+  <script>
     (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
       m[i].l = 1 * new Date();
@@ -261,7 +456,7 @@
     ym(52441027, 'init', { ssr: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
   </script>
   <noscript>
-    <div><img src="https://mc.yandex.ru/watch/52441027" style="position:absolute; left:-9999px;" alt="" /></div>
+    <div><img src="https://mc.yandex.ru/watch/52441027" style="position:absolute; left:-9999px;" alt=""></div>
   </noscript>
   <!-- /Yandex.Metrika counter -->
 
