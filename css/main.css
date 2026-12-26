@@ -896,10 +896,135 @@ footer .icon a {
 }
 
 /* =========================================================
+   Публичная карточка автомобиля
+   ========================================================= */
+
+.car-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.site-header--compact {
+  padding: 28px 0 24px;
+}
+
+.car-main {
+  flex: 1;
+  padding: 12px 0 56px;
+}
+
+.car-status,
+.car-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.car-card {
+  display: grid;
+  gap: 28px;
+}
+
+.car-card[hidden],
+.car-status[hidden] {
+  display: none;
+}
+
+.car-card__head h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.car-card__odo {
+  margin: 0;
+  color: var(--muted);
+}
+
+.car-card__odo strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.car-groups {
+  display: grid;
+  gap: 20px;
+}
+
+.car-group {
+  padding: 22px 22px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.car-group h2 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+.car-services {
+  display: grid;
+  gap: 12px;
+}
+
+.car-service {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.car-service__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.car-service__meta div {
+  min-width: 0;
+}
+
+.car-service__meta dt {
+  color: var(--muted-light);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.car-service__meta dd {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.car-service__description {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .car-page .topbar__nav .topbar__link:not(.topbar__link--github) {
+    display: inline-flex;
+  }
+
+  .car-service__meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .car-group {
+    padding: 18px 16px 14px;
+  }
+}
+
+/* =========================================================
    Политика конфиденциальности и другие внутренние страницы
    ========================================================= */
 
-body:not(.home) {
+body:not(.home):not(.car-page) {
   max-width: 960px;
   margin: 40px auto;
   border: 1px solid var(--border);
@@ -908,66 +1033,66 @@ body:not(.home) {
   box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
 }
 
-body:not(.home) header {
+body:not(.home):not(.car-page) header {
   padding: 40px 48px 0;
 }
 
-body:not(.home) #logo {
+body:not(.home):not(.car-page) #logo {
   margin-bottom: 12px;
   font-size: 2.2rem;
   line-height: 1;
 }
 
-body:not(.home) #logo>a {
+body:not(.home):not(.car-page) #logo>a {
   color: var(--text);
 }
 
-body:not(.home) article {
+body:not(.home):not(.car-page) article {
   padding: 24px 48px;
 }
 
-body:not(.home) article h1 {
+body:not(.home):not(.car-page) article h1 {
   margin-bottom: 16px;
   font-size: clamp(1.7rem, 4vw, 2.3rem);
 }
 
-body:not(.home) article h2 {
+body:not(.home):not(.car-page) article h2 {
   margin: 8px 0 12px;
   font-size: 1.3rem;
 }
 
-body:not(.home) article p {
+body:not(.home):not(.car-page) article p {
   line-height: 1.7;
 }
 
-body:not(.home) hr {
+body:not(.home):not(.car-page) hr {
   height: 0;
   margin: 8px 48px;
   border: 0;
   border-top: 1px solid var(--border);
 }
 
-body:not(.home) footer {
+body:not(.home):not(.car-page) footer {
   padding: 32px 48px;
   border-radius: 0 0 var(--radius) var(--radius);
 }
 
-body:not(.home) footer #icons {
+body:not(.home):not(.car-page) footer #icons {
   display: flex;
   gap: 32px;
   margin-top: 18px;
 }
 
-body:not(.home) footer .column p {
+body:not(.home):not(.car-page) footer .column p {
   margin: 0 0 .5rem;
 }
 
-body:not(.home) footer #feedback {
+body:not(.home):not(.car-page) footer #feedback {
   position: relative;
   padding-right: 26px;
 }
 
-body:not(.home) footer #feedback::after {
+body:not(.home):not(.car-page) footer #feedback::after {
   content: "";
   position: absolute;
   top: 1px;
@@ -1082,24 +1207,24 @@ body:not(.home) footer #feedback::after {
     margin-top: 0;
   }
 
-  body:not(.home) {
+  body:not(.home):not(.car-page) {
     margin: 0;
     border-radius: 0;
   }
 
-  body:not(.home) header {
+  body:not(.home):not(.car-page) header {
     padding: 28px 20px 0;
   }
 
-  body:not(.home) article {
+  body:not(.home):not(.car-page) article {
     padding: 16px 20px;
   }
 
-  body:not(.home) hr {
+  body:not(.home):not(.car-page) hr {
     margin: 8px 20px;
   }
 
-  body:not(.home) footer {
+  body:not(.home):not(.car-page) footer {
     padding: 28px 20px;
     border-radius: 0;
   }
