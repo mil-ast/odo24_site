@@ -1,0 +1,323 @@
+/* Стили только для публичной карточки автомобиля */
+
+.car-page {
+  --bg: var(--photo-bg);
+  --brand: var(--photo-accent);
+  --brand-soft: rgb(255 192 140 / .1);
+  --surface: #1c2329;
+  --surface-2: #252e36;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.car-main {
+  flex: 1;
+  padding-bottom: 64px;
+}
+
+.car-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.car-status {
+  margin-block: clamp(24px, 5vw, 56px) 0;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.car-card {
+  display: grid;
+  gap: clamp(20px, 4vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.car-card[hidden],
+.car-status[hidden] {
+  display: none;
+}
+
+.car-card__head {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--border);
+}
+
+.car-card__photo,
+.car-card__head::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.car-card__photo {
+  z-index: -2;
+  left: auto;
+  width: min(100%, 1120px);
+  height: 100%;
+  object-fit: cover;
+  object-position: right 55%;
+}
+
+.car-card__head::before {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--bg) 10%, rgb(16 20 24 / .94) 35%, rgb(16 20 24 / .45) 72%, rgb(16 20 24 / .32)),
+    linear-gradient(0deg, var(--bg), transparent 80%);
+  content: "";
+}
+
+.car-card__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding-block: clamp(38px, 6vw, 86px);
+}
+
+.car-card__head h1 {
+  font-size: clamp(1.85rem, 4.5vw, 3.2rem);
+  text-wrap: initial;
+}
+
+.car-card__odo {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #171d22;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.car-card__odo strong {
+  display: block;
+  color: var(--brand);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.car-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.car-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.car-nav__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.car-nav__item em {
+  flex: none;
+  min-width: 24px;
+  padding-inline: 5px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-style: normal;
+  font-size: .85rem;
+  text-align: center;
+}
+
+.car-nav__item:hover {
+  border-color: var(--border-strong);
+}
+
+.car-nav__item.is-active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.car-panels {
+  min-width: 0;
+}
+
+.car-group {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.car-group:not(.is-active) {
+  display: none;
+}
+
+.car-group__summary {
+  display: none;
+}
+
+.car-group__panel-title {
+  display: block;
+  margin: 0 0 16px;
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+}
+
+.car-group__body {
+  display: block;
+}
+
+.car-services {
+  display: grid;
+}
+
+.car-service {
+  display: grid;
+  grid-template-columns: minmax(92px, max-content) minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.car-service:last-child {
+  padding-bottom: 0;
+}
+
+.car-service__date {
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.car-service__facts,
+.car-service__next,
+.car-service__description {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.car-service__facts {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.car-service__next,
+.car-service__description {
+  margin-top: 6px;
+}
+
+.car-service__next {
+  color: var(--brand);
+}
+
+@media (max-width: 720px) {
+  .car-card__head::before {
+    background: linear-gradient(90deg, var(--bg), rgb(16 20 24 / .68) 65%, rgb(16 20 24 / .46)),
+      linear-gradient(0deg, var(--bg), transparent 80%);
+  }
+
+  .car-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .car-nav {
+    display: none;
+  }
+
+  .car-panels {
+    display: grid;
+    gap: 12px;
+  }
+
+  .car-group,
+  .car-group:not(.is-active) {
+    display: block;
+    padding: 0;
+  }
+
+  .car-group__summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .car-group__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .car-group__summary::marker {
+    content: "";
+  }
+
+  .car-group__summary:focus-visible {
+    border-radius: var(--radius);
+  }
+
+  .car-group[open] {
+    border-color: rgb(255 192 140 / .42);
+  }
+
+  .car-group__summary::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: .55em;
+    height: .55em;
+    border-right: 2px solid var(--brand);
+    border-bottom: 2px solid var(--brand);
+    transform: rotate(45deg);
+    transition: transform .18s ease;
+  }
+
+  .car-group[open] .car-group__summary::after {
+    transform: rotate(-135deg);
+  }
+
+  .car-group h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    text-wrap: initial;
+  }
+
+  .car-group__count {
+    color: var(--muted);
+    font-size: .92rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .car-group__panel-title {
+    display: none;
+  }
+
+  .car-group__body {
+    padding: 0 16px 14px;
+  }
+
+  .car-service {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

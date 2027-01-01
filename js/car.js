@@ -60,74 +60,176 @@
       empty.textContent = "Записей обслуживания пока нет.";
       groupsEl.append(empty);
     } else {
-      groups.forEach((group) => groupsEl.append(renderGroup(group)));
+      groupsEl.append(renderGroups(groups));
+      bindGroupLayout();
     }
 
     statusEl.hidden = true;
     cardEl.hidden = false;
   }
 
-  function renderGroup(group) {
-    const section = document.createElement("section");
+  function renderGroups(groups) {
+    const layout = document.createElement("div");
+    layout.className = "car-layout";
+
+    const nav = document.createElement("nav");
+    nav.className = "car-nav";
+    nav.setAttribute("aria-label", "Группы обслуживания");
+
+    const panels = document.createElement("div");
+    panels.className = "car-panels";
+
+    groups.forEach((group, index) => {
+      const id = `car-group-${index}`;
+      const name = group && group.name ? group.name : "Группа";
+      const services = group && Array.isArray(group.services) ? group.services : [];
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "car-nav__item";
+      button.dataset.groupTarget = id;
+      button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+      if (index === 0) button.classList.add("is-active");
+
+      const buttonName = document.createElement("span");
+      buttonName.textContent = name;
+      const buttonCount = document.createElement("em");
+      buttonCount.textContent = String(services.length);
+      button.append(buttonName, buttonCount);
+      nav.append(button);
+
+      panels.append(renderGroup(group, id, index === 0));
+    });
+
+    layout.append(nav, panels);
+    return layout;
+  }
+
+  function renderGroup(group, id, isActive) {
+    const section = document.createElement("details");
     section.className = "car-group";
+    section.id = id;
+    if (isActive) section.classList.add("is-active");
+
+    const name = group && group.name ? group.name : "Группа";
+    const summary = document.createElement("summary");
+    summary.className = "car-group__summary";
 
     const title = document.createElement("h2");
-    title.textContent = group && group.name ? group.name : "Группа";
-    section.append(title);
+    title.textContent = name;
+    summary.append(title);
 
-    const services = group && Array.isArray(group.services) ? group.services : [];
+    const services = group && Array.isArray(group.services) ? group.services.slice().reverse() : [];
+    const count = document.createElement("span");
+    count.className = "car-group__count";
+    count.textContent = formatServiceCount(services.length);
+    summary.append(count);
+    section.append(summary);
+
+    const body = document.createElement("div");
+    body.className = "car-group__body";
+
+    const panelTitle = document.createElement("h2");
+    panelTitle.className = "car-group__panel-title";
+    panelTitle.textContent = name;
+    body.append(panelTitle);
+
     if (services.length === 0) {
       const empty = document.createElement("p");
       empty.className = "car-empty";
       empty.textContent = "Записей нет.";
-      section.append(empty);
-      return section;
+      body.append(empty);
+    } else {
+      const list = document.createElement("div");
+      list.className = "car-services";
+      services.forEach((service) => list.append(renderService(service)));
+      body.append(list);
     }
 
-    const list = document.createElement("div");
-    list.className = "car-services";
-    services.forEach((service) => list.append(renderService(service)));
-    section.append(list);
+    section.append(body);
     return section;
+  }
+
+  function bindGroupLayout() {
+    const layout = groupsEl.querySelector(".car-layout");
+    if (!layout) return;
+
+    layout.querySelectorAll(".car-nav__item").forEach((button) => {
+      button.addEventListener("click", () => selectGroup(button.dataset.groupTarget));
+    });
+
+    const media = window.matchMedia("(min-width: 721px)");
+    const sync = () => syncGroupLayout(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+  }
+
+  function selectGroup(id) {
+    groupsEl.querySelectorAll(".car-nav__item").forEach((button) => {
+      const active = button.dataset.groupTarget === id;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    groupsEl.querySelectorAll(".car-group").forEach((group) => {
+      const active = group.id === id;
+      group.classList.toggle("is-active", active);
+      if (window.matchMedia("(min-width: 721px)").matches) {
+        group.open = active;
+      }
+    });
+  }
+
+  function syncGroupLayout(isDesktop) {
+    const groups = [...groupsEl.querySelectorAll(".car-group")];
+    if (groups.length === 0) return;
+
+    if (isDesktop) {
+      const active = groups.find((group) => group.classList.contains("is-active")) || groups[0];
+      selectGroup(active.id);
+      return;
+    }
+
+    groups.forEach((group) => {
+      group.open = false;
+    });
   }
 
   function renderService(service) {
     const item = document.createElement("article");
     item.className = "car-service";
 
-    const meta = document.createElement("dl");
-    meta.className = "car-service__meta";
-    meta.append(
-      metaRow("Дата", formatDate(service && service.dt)),
-      metaRow("Пробег", formatKm(service && service.odo)),
-      metaRow("Цена", formatPrice(service && service.price)),
-    );
+    const date = document.createElement("time");
+    date.className = "car-service__date";
+    const rawDate = service && typeof service.dt === "string" ? service.dt.trim() : "";
+    if (rawDate) date.dateTime = rawDate;
+    date.textContent = formatDate(service && service.dt);
+    item.append(date);
+
+    const body = document.createElement("div");
+    body.className = "car-service__body";
+
+    const facts = document.createElement("p");
+    facts.className = "car-service__facts";
+    facts.textContent = `${formatKm(service && service.odo)} · ${formatPrice(service && service.price)}`;
+    body.append(facts);
 
     if (service && service.next_distance != null) {
-      meta.append(metaRow("Следующая замена", `через ${formatNumber(service.next_distance)} км`));
+      const next = document.createElement("p");
+      next.className = "car-service__next";
+      next.textContent = `Следующая замена через ${formatNumber(service.next_distance)} км`;
+      body.append(next);
     }
-
-    item.append(meta);
 
     const description = service && typeof service.description === "string" ? service.description.trim() : "";
     if (description) {
       const text = document.createElement("p");
       text.className = "car-service__description";
       text.textContent = description;
-      item.append(text);
+      body.append(text);
     }
 
+    item.append(body);
     return item;
-  }
-
-  function metaRow(label, value) {
-    const wrap = document.createElement("div");
-    const dt = document.createElement("dt");
-    const dd = document.createElement("dd");
-    dt.textContent = label;
-    dd.textContent = value;
-    wrap.append(dt, dd);
-    return wrap;
   }
 
   function formatDate(value) {
@@ -158,6 +260,15 @@
   function formatNumber(value) {
     const number = Number(value);
     if (!Number.isFinite(number)) return "—";
-    return Math.trunc(number).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return Math.trunc(number).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  }
+
+  function formatServiceCount(count) {
+    const n = Math.abs(Math.trunc(Number(count))) || 0;
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return `${n} запись`;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} записи`;
+    return `${n} записей`;
   }
 })();

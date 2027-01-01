@@ -7,41 +7,51 @@
   <title>Сервисная книжка автомобиля — ODO24</title>
   <meta name="description" content="Публичная карточка обслуживания автомобиля в ODO24.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1f2229">
+  <meta name="theme-color" content="#101418">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="preload" href="/fonts/istok-web-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/istok-web-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/car.css">
 </head>
 
-<body class="car-page">
+<body class="home car-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-  <header class="site-header site-header--compact">
+  <header class="site-header">
     <div class="container">
       <div class="topbar">
         <a class="logo logo--light" href="/">ODO<span class="orange">24</span>.ru</a>
         <nav class="topbar__nav" aria-label="Основная навигация">
-          <a class="topbar__link" href="/">На главную</a>
+          <a class="topbar__link" href="/"><span aria-hidden="true">←</span> На главную</a>
         </nav>
       </div>
     </div>
   </header>
 
   <main id="main" class="car-main">
-    <div class="container">
-      <p class="car-status" data-car-status>Загружаем карточку автомобиля…</p>
-
-      <article class="car-card" data-car-card hidden>
-        <header class="car-card__head">
-          <p class="section__eyebrow">Публичная сервисная книжка</p>
-          <h1 data-car-name></h1>
-          <p class="car-card__odo">Пробег: <strong data-car-odo></strong></p>
-        </header>
-        <div class="car-groups" data-car-groups></div>
-      </article>
-    </div>
+    <p class="container car-status" role="status" data-car-status>Загружаем карточку автомобиля…</p>
+    <article class="car-card" data-car-card hidden>
+      <header class="car-card__head">
+        <picture>
+          <source type="image/webp"
+            srcset="/images/header_300.webp 300w, /images/header_500.webp 500w, /images/header_800.webp 800w"
+            sizes="(max-width: 720px) 100vw, 800px">
+          <img class="car-card__photo" src="/images/header_800.jpg"
+            srcset="/images/header_300.jpg 300w, /images/header_500.jpg 500w, /images/header_800.jpg 800w"
+            sizes="(max-width: 720px) 100vw, 800px" width="800" height="450" alt="" decoding="async">
+        </picture>
+        <div class="container car-card__intro">
+          <div>
+            <p class="section__eyebrow">Публичная сервисная книжка</p>
+            <h1 data-car-name></h1>
+          </div>
+          <p class="car-card__odo">Пробег <strong data-car-odo></strong></p>
+        </div>
+      </header>
+      <div class="container car-groups" data-car-groups></div>
+    </article>
   </main>
 
   <footer>
@@ -64,7 +74,7 @@
               rel="noopener noreferrer">Flutter</a>
           </div>
         </div>
-        <p class="footer__copy">© 2019–2026 ODO24.ru</p>
+        <p class="footer__copy">© 2019–2027 ODO24.ru</p>
       </div>
     </div>
   </footer>
